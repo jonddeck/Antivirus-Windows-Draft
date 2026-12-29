@@ -1,0 +1,25 @@
+services:
+  miniav:
+    build: .
+    image: miniav:latest
+    # Linux container - works with Docker Desktop in either mode.
+    #
+    # To run a one-off scan:
+    #   docker compose run --rm miniav
+    #
+    # To scan a host directory, mount it as a volume:
+    #   docker compose run --rm miniav --scan-dir /data
+    #   (and add: volumes: - C:\HostPath:/data)
+    #
+    # To store an abuse.ch API key for malware hash lookups:
+    #   docker compose run --rm miniav --install-key <key>
+    #
+    # To remove the key:
+    #   docker compose run --rm miniav --uninstall-key
+    #
+    # Persist reports outside the container:
+    volumes:
+      - miniav-data:/opt/miniav/data
+
+volumes:
+  miniav-data:

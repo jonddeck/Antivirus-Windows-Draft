@@ -1,0 +1,33 @@
+docker build -t miniav .
+docker run --rm miniav
+
+
+### How to use your new container
+
+1. __Build the image:__
+
+   ```powershell
+   cd c:\Users\Jonasdd\source\repos\jonddeck\Antivirus-Windows-Draft
+   docker build -t miniav .
+   ```
+
+2. __Run a scan:__
+
+   ```powershell
+   docker run --rm miniav
+   ```
+
+3. __Scan your host files (Important):__ Because the container is isolated, it defaults to scanning *its own* virtual filesystem. To scan your actual computer files, mount them:
+
+   ```powershell
+   # Scans your C:\Users directory
+   docker run --rm -v C:\Users:/data miniav --scan-dir /data
+   ```
+
+4. __Manage abuse.ch API key:__
+
+   ```powershell
+   docker run --rm miniav --install-key <your-api-key>
+   ```
+
+The scanner is ready to use. You ca
